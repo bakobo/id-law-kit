@@ -98,6 +98,21 @@ class TestManifestItem:
             an_item(validity="struck-down", validity_note="")
         assert "validity_note" in str(e.value)
 
+    def test_an_unlisted_item_must_say_where_and_when_it_went_missing(self):
+        # `unlisted` is an observation about a named index on a date (this.i @7r5wueu9); without
+        # the note it is indistinguishable from nobody having checked.
+        with pytest.raises(ManifestError) as e:
+            an_item(validity="unlisted", validity_note="")
+        assert "validity_note" in str(e.value)
+
+    def test_an_unlisted_item_carries_its_banner_and_note(self):
+        item = an_item(
+            validity="unlisted",
+            validity_note="absent from adminrules.utah.gov when checked on 2026-11-30",
+        )
+        assert "NO APPARENT FORCE" in item.banner()
+        assert "checked on 2026-11-30" in item.banner()
+
     def test_allows_an_empty_validity_note_when_in_force(self):
         assert an_item(validity="in-force", validity_note="").validity_note == ""
 

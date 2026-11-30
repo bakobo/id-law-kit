@@ -74,6 +74,28 @@ Shared method and tooling for the identity-law corpus programme = goal:
             accepted, because that sentence is the analysis, and a tier that encoded it would be
             wrong the moment the same document is cited from another jurisdiction.
 
+        unlisted is a validity for text the official index no longer lists, cause unconfirmed = decision:
+          id: 7r5wueu9
+          why: >
+            utah-id-law's 2026-11-30 refresh of the Utah Administrative Code found seven stored rules
+            (R18-1 and six others) that the official index of current rules no longer lists. Utah drops
+            a rule from that index when it is repealed, when it expires for want of a five-year review,
+            or when it is renumbered, and the index does not say which, so all the corpus knows is that
+            the text has no apparent force. The vocabulary forced a false choice. `in-force` is now
+            wrong, and the banner it prints is the Aadhaar §57 trap in a new place. `repealed` names an
+            instrument nobody has found and asserts legislative withdrawal, which for an expired rule is
+            false. `amended` claims a successor text exists. Chose a seventh token, `unlisted`, whose
+            banner says the text has no apparent force and that repeal is not confirmed; like every
+            token but `in-force` it is not quotable as current law and requires a `validity_note`, which
+            names the index and the dates the item was last listed and found absent. Rejected deleting
+            the text, because a finding may need what the rule said while it governed, and the corpora
+            keep non-current text on purpose (taxonomy.md §3). Rejected a generic `unknown`, because a
+            token meaning only that nobody checked would become the place unchecked items go, which is
+            what @oxu7ik made validity required to prevent; `unlisted` records an observation, an
+            absence from a named official index on a date. Tradeoff: `unlisted` is a waypoint, not a
+            final state. Once the cause is confirmed the item should move to `repealed`, `amended` or
+            back to `in-force`, and nothing in this package forces that follow-up.
+
     cite.py refuses to quote without printing validity = decision:
       id: xrfhyv
       why: >

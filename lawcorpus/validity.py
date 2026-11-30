@@ -62,6 +62,10 @@ class Validity(Enum):
     READ_DOWN = "read-down"
     NOT_YET_APPLICABLE = "not-yet-applicable"
     REPEALED = "repealed"
+    # The official index no longer lists the text, and why is not confirmed: a repeal, an expiry
+    # or a renumbering all look the same from outside. A waypoint, not a final state; see this.i
+    # @7r5wueu9.
+    UNLISTED = "unlisted"
 
     def banner(self, note: str = "") -> str:
         """The line printed above any quote of this text.
@@ -82,6 +86,9 @@ _BANNERS = {
     Validity.READ_DOWN: "[READ DOWN by a court: the text as written overstates what it now means]",
     Validity.NOT_YET_APPLICABLE: "[NOT YET APPLICABLE: enacted but not yet in application]",
     Validity.REPEALED: "[REPEALED: this text is NOT current law]",
+    Validity.UNLISTED: (
+        "[NO APPARENT FORCE: the official index no longer lists this text; repeal not confirmed]"
+    ),
 }
 
 
