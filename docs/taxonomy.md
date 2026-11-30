@@ -133,8 +133,11 @@ The field that closes the hole in quote-or-drop. **Required, no default.**
 | `read-down` | Narrowed by a court; the text as written overstates it | No — not without the judgment |
 | `not-yet-applicable` | Enacted but not yet in application | No |
 | `repealed` | Withdrawn by the legislature | No |
+| `unlisted` | No longer in the official index of current law, and why is not confirmed (repeal, expiry or renumbering) | No |
 
 `quotable_as_current_law()` returns True only for `in-force`.
+
+`unlisted` records an observation rather than a cause. Its `validity_note` names the index and the dates the item was last listed and found absent. It is a waypoint: once the cause is confirmed, the item moves to `repealed`, `amended` or back to `in-force`. See `this.i` @7r5wueu9.
 
 **"Not quotable as current law" is not "useless."** A struck-down provision is still evidence of
 what a legislature once enacted, and a superseded wording is what governed conduct at the time. The

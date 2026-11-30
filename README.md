@@ -37,7 +37,8 @@ English privacy statute runs eleven months behind the Korean text it renders.
 So every corpus item here carries three fields beyond provenance:
 
 - **`validity`** — `in-force` · `amended` · `struck-down` · `read-down` · `not-yet-applicable` ·
-  `repealed`, with a pointer to the instrument that changed it.
+  `repealed` · `unlisted`, with a pointer to the instrument that changed it (or, for `unlisted`,
+  to the index it vanished from).
 - **`authority_tier`** — `constitutional` · `legislative` · `delegated` · `judicial` ·
   `regulatory-guidance` · `commentary`.
 - **`translation_status`** — `authoritative` · `official-non-authoritative` · `unofficial` ·

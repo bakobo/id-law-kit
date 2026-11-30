@@ -30,6 +30,7 @@ class TestParseValidity:
             "read-down",
             "not-yet-applicable",
             "repealed",
+            "unlisted",
         ):
             assert parse_validity(token).value == token
 
@@ -93,6 +94,7 @@ class TestQuotableAsCurrentLaw:
             Validity.REPEALED,
             Validity.NOT_YET_APPLICABLE,
             Validity.AMENDED,
+            Validity.UNLISTED,
         ],
     )
     def test_everything_else_is_not(self, validity):
@@ -204,6 +206,20 @@ class TestBanner:
         banner = Validity.STRUCK_DOWN.banner("Puttaswamy (2018) 1 SCC 1")
         assert "Puttaswamy (2018) 1 SCC 1" in banner
         assert "STRUCK DOWN" in banner
+
+    def test_unlisted_banner_denies_force_without_claiming_repeal(self):
+        # The official index stopped listing the text, and nobody has confirmed why (this.i
+        # @7r5wueu9). The banner has to stop a reader quoting it as current law without asserting
+        # a repeal that may be an expiry or a renumbering.
+        banner = Validity.UNLISTED.banner()
+        assert "NO APPARENT FORCE" in banner
+        assert "repeal not confirmed" in banner
+        assert "REPEALED" not in banner
+
+    def test_unlisted_banner_names_the_index_and_dates(self):
+        banner = Validity.UNLISTED.banner("absent from adminrules.utah.gov on 2026-11-30")
+        assert banner.endswith("— absent from adminrules.utah.gov on 2026-11-30]")
+        assert "NO APPARENT FORCE" in banner
 
     def test_read_down_banner_warns_without_claiming_invalidity(self):
         banner = Validity.READ_DOWN.banner()
