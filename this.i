@@ -48,7 +48,7 @@ Shared method and tooling for the identity-law corpus programme = goal:
         hand-curated and will lag; a wrong `validity` is more dangerous than an absent one, which
         is why it is a required field with no default rather than an optional annotation.
       children:
-        `standard` is refused as a tier: an incorporated specification is already delegated = decision:
+        "`standard` is refused as a tier: an incorporated specification is already delegated = decision":
           id: 3zljqayt
           why: >
             `eidas-eudi/corpus-specs` files OpenID4VCI, OpenID4VP and HAIP at
@@ -1046,7 +1046,7 @@ Shared method and tooling for the identity-law corpus programme = goal:
                 documents shows one, and a body fragment that is only a number carries no meaning to
                 lose.
 
-            Position is not evidence: a bare number is furniture only if the numbers march = decision:
+            "Position is not evidence: a bare number is furniture only if the numbers march = decision":
               id: fu7njgwq
               why: >
                 @kbdz5bmq's premise is false, and four corpora measured it independently. It reads
